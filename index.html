@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>✨ Приглашение от Макки | ДР на Мальдивах ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at 30% 40%, #FFB347, #FF7E5F, #D44A6F, #6A4C93);
+            background-size: 300% 300%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            margin: 0;
+            position: relative;
+            animation: gradientFlow 15s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 70%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg width="70" height="70" viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="15" r="2.2" fill="white" opacity="0.5"/><circle cx="52" cy="28" r="3" fill="white" opacity="0.6"/><circle cx="25" cy="58" r="2" fill="white" opacity="0.4"/><circle cx="60" cy="48" r="2.5" fill="white" opacity="0.5"/><circle cx="5" cy="50" r="3" fill="white" opacity="0.3"/></svg>');
+            background-size: 140px 140px;
+            pointer-events: none;
+            opacity: 0.6;
+            animation: sparkleFloat 28s linear infinite;
+        }
+
+        @keyframes sparkleFloat {
+            0% { background-position: 0 0; }
+            100% { background-position: 150px 150px; }
+        }
+
+        .card {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 245, 225, 0.18);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.5), 0 0 0 3px rgba(255, 230, 170, 0.6) inset, 0 0 50px rgba(255, 200, 100, 0.4);
+            padding: 40px 28px 48px 28px;
+            border: 1px solid rgba(255, 242, 200, 0.9);
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: #1e1428;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: cardAppear 1.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+
+        .card:hover {
+            transform: scale(1.01) translateY(-6px);
+            box-shadow: 0 50px 80px rgba(0, 0, 0, 0.6), 0 0 0 4px rgba(255, 240, 150, 0.8) inset, 0 0 70px #ffbe7e;
+        }
+
+        @keyframes cardAppear {
+            0% { opacity: 0; transform: translateY(50px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+     
+        .personal-greeting {
+            font-size: 24px;
+            font-weight: 300;
+            color: #fffae8;
+            text-shadow: 0 2px 8px #d46b4b;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            animation: softGlow 3s infinite alternate;
+        }
+
+        @keyframes softGlow {
+            from { text-shadow: 0 2px 8px #d46b4b; }
+            to { text-shadow: 0 4px 18px #ffb27e, 0 0 10px #fff0b5; }
+        }
+
+        .name {
+            font-size: 82px;
+            font-weight: 700;
+            line-height: 0.95;
+            margin: 8px 0 12px;
+            color: #ffffff;
+            text-shadow: 0 0 15px #ff9f6e, 0 0 30px #fff0b5, 6px 8px 0 #b1472b;
+            letter-spacing: 1px;
+            word-break: break-word;
+            animation: nameGlow 3s infinite alternate;
+        }
+
+        @keyframes nameGlow {
+            0% { text-shadow: 0 0 15px #ff9f6e, 0 0 30px #fff0b5, 6px 8px 0 #b1472b; }
+            100% { text-shadow: 0 0 25px #ffb56b, 0 0 50px #ffefc0, 6px 8px 0 #b1472b; }
+        }
+
+        .name span {
+            font-size: 44px;
+            display: block;
+            font-weight: 300;
+            text-shadow: 0 2px 12px #ffae7a;
+            color: #ffefcf;
+        }
+
+        .invite-text {
+            font-size: 28px;
+            font-weight: 400;
+            color: #fff0cf;
+            text-shadow: 0 2px 5px #a84323;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.1);
+            backdrop-filter: blur(2px);
+            padding: 8px 20px;
+            border-radius: 60px;
+            display: inline-block;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid #ffc89c;
+        }
+
+        .date-block {
+            background: rgba(255, 180, 110, 0.3);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 16px 20px;
+            border-radius: 120px;
+            width: fit-content;
+            margin: 20px auto 24px;
+            font-size: 36px;
+            font-weight: 500;
+            color: #2d1b2a;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4), 0 0 0 2px #ffefcb inset;
+            border: 1px solid #ffefcb;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding-left: 32px;
+            padding-right: 32px;
+            animation: datePulse 3s infinite;
+        }
+
+        @keyframes datePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02) translateY(-3px); }
+        }
+
+        .date-block .day {
+            background: linear-gradient(145deg, #e86f4c, #c94f4f);
+            color: #fff8e2;
+            padding: 10px 30px;
+            border-radius: 100px;
+            font-size: 50px;
+            font-weight: 700;
+            box-shadow: 0 8px 0 #822b1c, 0 10px 25px #b1472b;
+            text-shadow: 0 3px 0 #4d1f0e;
+        }
+
+        .month {
+            font-size: 40px;
+            color: #fff6df;
+            font-weight: 500;
+            text-shadow: 0 3px 10px #b1472b;
+        }
+
+        .location {
+            font-size: 28px;
+            margin: 18px 0 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 16px 34px;
+            border-radius: 100px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            border: 2px solid #ffdba5;
+            color: #fff8e0;
+            font-weight: 400;
+            box-shadow: 0 10px 0 #7b4529;
+            transition: 0.2s;
+        }
+
+        .location:hover {
+            transform: scale(1.03) translateY(-3px);
+            background: rgba(255, 150, 80, 0.4);
+            box-shadow: 0 13px 0 #7b4529;
+        }
+
+        .location .emoji {
+            font-size: 48px;
+            filter: drop-shadow(0 6px 6px #29221a);
+            animation: swayEmoji 5s infinite;
+        }
+
+        @keyframes swayEmoji {
+            0%, 100% { transform: rotate(0deg); }
+            33% { transform: rotate(6deg); }
+            66% { transform: rotate(-6deg); }
+        }
+
+        .time-block {
+            font-family: 'Outfit', sans-serif;
+            font-size: 38px;
+            background: rgba(255, 160, 90, 0.85);
+            backdrop-filter: blur(6px);
+            padding: 18px 48px;
+            border-radius: 100px;
+            display: inline-block;
+            margin: 28px 0 12px;
+            border: 3px solid #ffdcaa;
+            color: #1f1427;
+            font-weight: 600;
+            letter-spacing: 4px;
+            box-shadow: 0 12px 0 #9f4624, 0 0 40px #ffba7a;
+            transition: 0.15s;
+            animation: timeGlow 2s infinite alternate;
+        }
+
+        @keyframes timeGlow {
+            from { box-shadow: 0 12px 0 #9f4624, 0 0 30px #ffba7a; }
+            to { box-shadow: 0 8px 0 #9f4624, 0 0 60px #fff2b0; transform: translateY(-2px); }
+        }
+
+        .sunset-note {
+            font-size: 26px;
+            margin: -4px 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            color: #fff7db;
+            text-shadow: 2px 2px 0 #9f4624;
+            font-weight: 400;
+            background: linear-gradient(90deg, transparent, #ff9a5e, transparent);
+            padding: 12px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+      
+        .personal-message {
+            background: rgba(255, 225, 170, 0.6);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 36px 28px;
+            border-radius: 70px 70px 40px 40px;
+            margin: 30px 0 30px;
+            border: 2px solid #fff2cf;
+            font-size: 22px;
+            line-height: 1.7;
+            font-weight: 400;
+            color: #281d29;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 0 30px #fff3d1;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .personal-message::before {
+            content: '💌';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            font-size: 48px;
+            opacity: 0.5;
+            transform: rotate(-10deg);
+            filter: drop-shadow(0 8px 8px #311e1e);
+        }
+
+        .personal-message:hover {
+            background: rgba(255, 215, 150, 0.7);
+        }
+
+        .personal-message i {
+            font-style: italic;
+            font-weight: 600;
+            color: #ac4124;
+            display: inline-block;
+            animation: messageShine 2.5s infinite;
+        }
+
+        @keyframes messageShine {
+            0%, 100% { text-shadow: 0 0 4px #ffe5b4; }
+            50% { text-shadow: 0 0 18px #ffc896, 0 0 25px #ffac6b; }
+        }
+
+        .personal-message .highlight {
+            background: #e07c5cb3;
+            padding: 4px 18px;
+            border-radius: 50px;
+            color: #fff7e4;
+            font-weight: 500;
+            display: inline-block;
+            margin: 10px 0 5px;
+        }
+
+        .dress-code {
+            font-size: 24px;
+            margin-top: 28px;
+            color: #fff2da;
+            text-shadow: 2px 2px 0 #a54828;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .dress-code span {
+            background: rgba(255, 200, 130, 0.4);
+            backdrop-filter: blur(6px);
+            padding: 10px 26px;
+            border-radius: 80px;
+            font-size: 22px;
+            border: 1.5px solid #ffc489;
+            box-shadow: 0 5px 0 #754321;
+            transition: 0.2s;
+        }
+
+        .dress-code span:hover {
+            background: #fea05ed9;
+            transform: translateY(-5px);
+        }
+
+        .waves {
+            font-size: 48px;
+            line-height: 0.6;
+            opacity: 0.9;
+            margin: 28px 0 8px;
+            letter-spacing: 18px;
+            animation: waveFlow 4s infinite alternate;
+        }
+
+        @keyframes waveFlow {
+            0% { letter-spacing: 14px; opacity: 0.7; filter: drop-shadow(0 0 4px #fff2b0); }
+            100% { letter-spacing: 24px; opacity: 1; filter: drop-shadow(0 0 20px #ffe2ab); }
+        }
+
+        .rsvp-button {
+            display: inline-block;
+            background: linear-gradient(145deg, #ff9f66, #fa6b6b);
+            color: #261b10;
+            padding: 18px 48px;
+            border-radius: 80px;
+            font-weight: 600;
+            font-size: 22px;
+            border: 3px solid #ffdba5;
+            box-shadow: 0 12px 0 #9f4624, 0 0 40px #ffaa66;
+            margin: 18px 0 10px;
+            cursor: default;
+            transition: 0.12s;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            animation: buttonPulse 1.8s infinite alternate;
+        }
+
+        @keyframes buttonPulse {
+            from { box-shadow: 0 12px 0 #9f4624, 0 0 30px #ffaa66; }
+            to { box-shadow: 0 8px 0 #9f4624, 0 0 70px #fff2b5; transform: translateY(-3px); }
+        }
+
+        .rsvp-button:active {
+            transform: translateY(6px);
+            box-shadow: 0 6px 0 #9f4624, 0 0 50px #ffd893;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-size: 22px;
+            color: #ffefd5;
+            text-shadow: 1px 1px 0 #b1472b;
+            border-top: 2px dashed #ffc489;
+            padding-top: 22px;
+            font-weight: 300;
+        }
+
+        .signature strong {
+            font-weight: 600;
+            color: #fff6d7;
+            font-size: 26px;
+        }
+
+        @media (max-width: 480px) {
+            .name { font-size: 60px; }
+            .name span { font-size: 34px; }
+            .date-block { font-size: 28px; padding: 12px 16px; }
+            .date-block .day { font-size: 40px; }
+            .month { font-size: 32px; }
+            .location { font-size: 22px; padding: 12px 22px; }
+            .time-block { font-size: 30px; padding: 14px 32px; }
+            .personal-message { font-size: 20px; padding: 28px 20px; }
+        }
+
+        @media (max-width: 360px) {
+            .card { padding: 28px 14px; }
+            .name { font-size: 48px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+       
+        <div class="personal-greeting">✨ Дорогие мои! ✨</div>
+        
+     
+        <div class="name">
+            Макка <span>Магомеднурова</span>
+        </div>
+
+        <div class="invite-text">приглашает вас на свой день рождения</div>
+
+        <div class="date-block">
+            <span class="day">24</span>
+            <span class="month">ноября</span>
+        </div>
+
+        <div class="location">
+            <span class="emoji">🏝️</span>  Мальдивы, остров "Sunset Paradise"  <span class="emoji">🌴</span>
+        </div>
+
+
+        <div class="time-block">
+            🕦 16:30
+        </div>
+        <div class="sunset-note">
+            <span>🌇</span>  специально к закату  <span>🌅</span>
+        </div>
+
+        <div class="personal-message">
+            <i>«Мои любимые, я хочу встретить этот день с вами!»</i> <br> <br>
+            Представьте: белый песок, тёплый океан, невероятный закат... <br>
+            Именно там я загадаю желание под ваши улыбки. <br>
+            <span class="highlight">🌟 Вы — самое главное украшение вечера 🌟</span><br>
+            🥂 Let's celebrate! 🥂
+        </div>
+
+
+        <div class="dress-code">
+            <span>🧡 sunset vibe</span>
+            <span>🤍 пляжная элегантность</span>
+            <span>💛 сияйте</span>
+        </div>
+
+        <div class="waves">
+            🌊 ～～ 🌊
+        </div>
+
+
+        <div class="rsvp-button">
+            💖 обещаю быть 💖
+        </div>
+
+        <div class="signature">
+            С нетерпением жду встречи, <br>
+            <strong>Макка</strong> • 24.11 • закат на Мальдивах
+        </div>
+    </div>
+</body>
+</html>
